@@ -1,0 +1,108 @@
+# Feature Definitions Configuration
+
+carrier_features:
+  - name: carrier_on_time_rate
+    type: numerical
+    description: Percentage of on-time deliveries
+    aggregation_window: 90d
+    transformation: null
+    
+  - name: carrier_cost_stability
+    type: numerical
+    description: Inverse of cost variance
+    aggregation_window: 90d
+    transformation: null
+    
+  - name: carrier_reliability_score
+    type: numerical
+    description: Composite reliability metric
+    aggregation_window: 90d
+    transformation: null
+    
+  - name: carrier_cancellation_rate
+    type: numerical
+    description: Percentage of cancelled shipments
+    aggregation_window: 90d
+    transformation: null
+    
+  - name: carrier_damage_rate
+    type: numerical
+    description: Percentage of damaged shipments
+    aggregation_window: 90d
+    transformation: null
+
+lane_features:
+  - name: lane_delay_trend
+    type: numerical
+    description: Moving average of delays
+    aggregation_window: 30d
+    transformation: null
+    
+  - name: lane_volume
+    type: numerical
+    description: Historical shipment count
+    aggregation_window: 90d
+    transformation: null
+    
+  - name: lane_seasonality
+    type: numerical
+    description: Seasonal demand pattern
+    aggregation_window: 365d
+    transformation: null
+    
+  - name: lane_distance
+    type: numerical
+    description: Distance in kilometers
+    aggregation_window: null
+    transformation: null
+
+carrier_lane_features:
+  - name: rolling_cost_variance
+    type: numerical
+    description: Cost variance over time window
+    aggregation_window: 30d
+    transformation: null
+    
+  - name: carrier_lane_experience
+    type: numerical
+    description: Number of historical shipments
+    aggregation_window: 365d
+    transformation: null
+    
+  - name: recent_performance_score
+    type: numerical
+    description: Performance in recent shipments
+    aggregation_window: 14d
+    transformation: null
+
+contextual_features:
+  - name: fuel_cost_index
+    type: numerical
+    description: Normalized fuel cost
+    aggregation_window: null
+    transformation: normalize
+    baseline_period: 2023-01-01
+    
+  - name: seasonal_demand_index
+    type: numerical
+    description: Seasonal demand multiplier
+    aggregation_window: null
+    transformation: null
+    
+  - name: disruption_risk_score
+    type: numerical
+    description: Aggregate disruption risk
+    aggregation_window: null
+    transformation: normalize
+    
+  - name: regional_capacity_utilization
+    type: numerical
+    description: Regional capacity usage
+    aggregation_window: 7d
+    transformation: null
+
+feature_engineering:
+  moving_average_window: 30  # days
+  rolling_variance_window: 30  # days
+  min_samples_for_features: 5
+  outlier_threshold: 3.0  # standard deviations

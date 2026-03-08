@@ -1,0 +1,57 @@
+# Model Hyperparameters Configuration
+
+sla_model:
+  algorithm: xgboost
+  max_depth: 6
+  learning_rate: 0.1
+  n_estimators: 100
+  min_child_weight: 1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  objective: binary:logistic
+  eval_metric: auc
+  early_stopping_rounds: 10
+  validation_threshold:
+    accuracy: 0.80
+    precision: 0.75
+    recall: 0.75
+    auc_roc: 0.85
+
+cost_variance_model:
+  algorithm: xgboost
+  max_depth: 5
+  learning_rate: 0.1
+  n_estimators: 100
+  min_child_weight: 1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  objective: reg:squarederror
+  eval_metric: rmse
+  early_stopping_rounds: 10
+  validation_threshold:
+    rmse: 100.0
+    mae: 75.0
+    r_squared: 0.70
+
+disruption_risk_model:
+  algorithm: bayesian
+  prior_alpha: 1.0
+  prior_beta: 1.0
+  n_samples: 1000
+  validation_threshold:
+    accuracy: 0.75
+    precision: 0.70
+    recall: 0.70
+    calibration_error: 0.15
+
+training:
+  validation_split: 0.2
+  cross_validation_folds: 5
+  random_state: 42
+  test_size: 0.2
+
+hyperparameter_tuning:
+  method: random_search
+  n_iter: 20
+  cv_folds: 3
+  scoring: roc_auc  # For classification models

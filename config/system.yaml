@@ -1,0 +1,148 @@
+# System Configuration
+
+# Logging
+logging:
+  level: INFO
+  json_format: true
+  log_requests: true
+  log_predictions: true
+  log_errors: true
+
+# API Service
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 4
+  timeout: 30
+  max_request_size: 10485760  # 10MB
+  cors_origins:
+    - http://localhost:3000
+    - http://localhost:8501  # Streamlit dashboard
+
+# Feature Store
+feature_store:
+  offline:
+    type: postgresql
+    host: localhost
+    port: 5432
+    database: carrier_selection
+    user: postgres
+    password: postgres
+    pool_size: 10
+    max_overflow: 20
+    
+  online:
+    type: redis
+    host: localhost
+    port: 6379
+    db: 0
+    password: null
+    ttl: 86400  # 24 hours
+    pool_size: 10
+
+# Model Registry
+model_registry:
+  storage_path: models/
+  metadata_format: json
+  versioning: semantic  # semantic or timestamp
+
+# Optimization
+optimization:
+  default_weights:
+    cost_priority: 0.4
+    reliability_priority: 0.4
+    risk_priority: 0.2
+  solver: ortools
+  solver_timeout: 10  # seconds
+  
+# Monitoring
+monitoring:
+  metrics_port: 9090
+  health_check_interval: 30  # seconds
+  drift_detection:
+    enabled: true
+    threshold: 0.15  # KL divergence threshold
+    check_interval: 3600  # 1 hour
+  alerting:
+    error_rate_threshold: 0.05
+    latency_p95_threshold: 2000  # milliseconds
+    accuracy_degradation_threshold: 0.10
+
+# Data Quality
+data_quality:
+  validation:
+    required_fields_check: true
+    numeric_range_check: true
+    categorical_value_check: true
+  quarantine_invalid_records: true
+  min_completeness: 0.95
+  min_validity: 0.98
+
+# Authentication
+authentication:
+  enabled: true
+  jwt_secret_key: change-this-in-production
+  jwt_algorithm: HS256
+  access_token_expire_minutes: 60
+  
+# Authorization
+authorization:
+  roles:
+    - procurement_user
+    - data_scientist
+    - admin
+  role_permissions:
+    procurement_user:
+      - recommend_carrier
+      - view_carrier_scores
+      - view_dashboard
+    data_scientist:
+      - recommend_carrier
+      - view_carrier_scores
+      - view_dashboard
+      - view_monitoring
+      - trigger_training
+    admin:
+      - all
+
+# Rate Limiting
+rate_limiting:
+  enabled: true
+  requests_per_minute: 100
+  burst_size: 20
+
+# Streaming
+streaming:
+  queue_type: memory  # memory, kafka, rabbitmq
+  batch_size: 100
+  flush_interval: 5  # seconds
+  
+# Training
+training:
+  schedule: weekly
+  auto_promotion: true
+  rollback_on_degradation: true
+  parallel_training: true
+  max_parallel_jobs: 3
+
+# Performance
+performance:
+  feature_cache_enabled: true
+  model_cache_enabled: true
+  connection_pool_enabled: true
+  async_processing: true
+  batch_prediction_enabled: true
+  max_batch_size: 100
+
+# Deployment
+deployment:
+  environment: development  # development, staging, production
+  replicas: 1
+  resources:
+    cpu: 2
+    memory: 4Gi
+  autoscaling:
+    enabled: false
+    min_replicas: 1
+    max_replicas: 10
+    target_cpu_utilization: 70
